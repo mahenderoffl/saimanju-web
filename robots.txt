@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Block admin and API routes from indexing
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /api/
+Disallow: /.netlify/
+
+# Block receipt page (user-specific, not useful for SEO)
+Disallow: /receipt.html
+
+Sitemap: https://saimanjudrivingschool.in/sitemap.xml

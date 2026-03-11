@@ -1,0 +1,27 @@
+/* Glowing effect for QR code */
+.qr-glow {
+  display: inline-block;
+  border-radius: 16px;
+  box-shadow: 0 0 24px 6px #4285f4, 0 0 48px 12px #34a853, 0 0 72px 18px #fbbc05, 0 0 96px 24px #ea4335;
+  background: #fff;
+  padding: 12px;
+  margin: 0 auto;
+  transition: box-shadow 0.3s;
+}
+.qr-glow:hover {
+  box-shadow: 0 0 48px 16px #4285f4, 0 0 96px 32px #34a853, 0 0 144px 48px #fbbc05, 0 0 192px 64px #ea4335;
+}
+.qr-label {
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-top: 8px;
+  color: #222;
+  text-align: center;
+}
+.qr-google-title {
+  font-family: 'Google Sans', Arial, sans-serif;
+  font-size: 1.3em;
+  color: #4285f4;
+  text-align: center;
+  margin-bottom: 4px;
+}

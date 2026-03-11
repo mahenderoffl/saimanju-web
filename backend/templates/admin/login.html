@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+{% block content %}
+<main class="login-wrap">
+    <form class="login-card" method="post" action="{{ url_for('admin.login_submit') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h1>Admin Login</h1>
+        <label for="username">Username</label>
+        <input id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</main>
+{% endblock %}

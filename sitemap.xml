@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About Us -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/about-us.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Index -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/blogs.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog: How to Learn Car Driving -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/blogs/how-to-learn-car-driving-fast-and-safely.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Blog: Road Safety Rules Hyderabad -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/blogs/road-safety-rules-new-drivers-hyderabad.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Blog: Beginner Driver Mistakes -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/blogs/beginner-driver-mistakes-and-solutions.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Blog: Defensive Driving Techniques India -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/blogs/defensive-driving-techniques-india.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Blog: Rain and Night Driving Safety Tips -->
+  <url>
+    <loc>https://saimanjudrivingschool.in/blogs/rain-night-driving-safety-tips.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

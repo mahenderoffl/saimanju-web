@@ -1,0 +1,80 @@
+:root {
+    --bg: #0b1321;
+    --card: #101a2d;
+    --text: #e6edf7;
+    --muted: #93a6be;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #08101d, #0f1b30);
+    color: var(--text);
+}
+.container {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+.card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 24px;
+}
+h1 { margin-top: 0; }
+p { color: var(--muted); }
+label { display: block; margin-top: 14px; margin-bottom: 6px; font-weight: 600; }
+input, select, button, a {
+    font: inherit;
+}
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: #0a1426;
+    color: var(--text);
+}
+button, .actions a {
+    margin-top: 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #111;
+    font-weight: 700;
+    padding: 11px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+.grid div {
+    background: #0a1426;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 10px;
+}
+.grid strong { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.disclaimer { font-size: 13px; }
+.actions { display: flex; gap: 10px; }
+.flash-wrap { max-width: 760px; margin: 12px auto; padding: 0 16px; }
+.flash { padding: 10px; border-radius: 8px; margin-bottom: 8px; }
+.flash.error { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.5); }
+.flash.success { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.5); }
+@media print {
+    .no-print, .flash-wrap { display: none !important; }
+    body { background: #fff; color: #111; }
+    .card { border: 1px solid #ccc; }
+}
+@media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+}

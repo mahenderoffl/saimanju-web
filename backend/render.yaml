@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: driving-school-leads
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: flask --app app.py init-db && gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: FIREBASE_TOPIC
+        value: booking-alerts

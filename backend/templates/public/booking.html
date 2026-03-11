@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Book Driving Class{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block content %}
+<main class="container">
+    <section class="card">
+        <h1>Book Your Driving Class</h1>
+        <p>Fill in your details to confirm your booking instantly.</p>
+        <form id="booking-form" method="post" action="{{ url_for('public.book') }}" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="name">Name</label>
+            <input id="name" name="name" minlength="2" maxlength="100" required>
+
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" pattern="[6-9][0-9]{9}" inputmode="numeric" maxlength="10" required>
+
+            <label for="course_type">Course Type</label>
+            <select id="course_type" name="course_type" required>
+                <option value="">Select course</option>
+                <option value="Four Wheeler">Four Wheeler</option>
+                <option value="Two Wheeler">Two Wheeler</option>
+                <option value="Refresher">Refresher</option>
+            </select>
+
+            <label for="preferred_time">Preferred Time</label>
+            <select id="preferred_time" name="preferred_time" required>
+                <option value="">Select timing</option>
+                <option value="Morning 6-10am">Morning 6-10am</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+            </select>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

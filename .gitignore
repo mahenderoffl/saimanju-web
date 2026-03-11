@@ -1,0 +1,5 @@
+# Local Netlify folder
+.netlify
+node_modules/
+backend/__pycache__/
+backend/blueprints/__pycache__/

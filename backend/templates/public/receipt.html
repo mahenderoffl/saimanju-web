@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Booking Receipt{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block content %}
+<main class="container">
+    <section class="card receipt" id="receipt">
+        <h1>Booking Confirmed</h1>
+        <p class="sub">Keep this receipt for your records.</p>
+
+        <div class="grid">
+            <div><strong>Booking ID</strong><span>{{ booking.id }}</span></div>
+            <div><strong>Name</strong><span>{{ booking.name }}</span></div>
+            <div><strong>Phone</strong><span>{{ booking.phone }}</span></div>
+            <div><strong>Course</strong><span>{{ booking.course_type }}</span></div>
+            <div><strong>Preferred Time</strong><span>{{ booking.preferred_time }}</span></div>
+            <div><strong>Status</strong><span>{{ booking.status }}</span></div>
+            <div><strong>Booked At</strong><span>{{ booking.created_at.strftime('%d %b %Y, %I:%M %p') }}</span></div>
+        </div>
+
+        <p class="disclaimer">Disclaimer: Class slot confirmation is subject to instructor and vehicle availability. Our team will contact you shortly.</p>
+
+        <div class="actions no-print">
+            <button type="button" onclick="window.print()">Print / Save PDF</button>
+            <a href="{{ url_for('public.home') }}">Create Another Booking</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

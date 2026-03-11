@@ -1,0 +1,160 @@
+[project.ts]: detectFrameworks
+[project.ts]: detectBuildSystem
+[project.ts]: detectWorkspaces
+[project.ts]: detectPackageManager
+[project.ts]: detectFrameworksInPath - undefined
+​
+❯ Initial build environment
+config: C:\Driving School Website\netlify.toml
+context: production
+cwd: C:\Driving School Website
+featureFlags: []
+mode: cli
+siteId: a20ca26f-45ee-43ee-b0c8-e665b7ac2e8b
+​
+❯ UI build settings
+baseRelDir: false
+​
+❯ Resolved build environment
+branch: master
+buildDir: C:\Driving School Website
+configPath: C:\Driving School Website\netlify.toml
+context: production
+env:
+  - ADMIN_PASSWORD
+  - ADMIN_USERNAME
+  - NETLIFY_DATABASE_URL
+  - NETLIFY_DATABASE_URL_UNPOOLED
+  - SECRET_KEY
+  - DEPLOY_ID
+  - BUILD_ID
+  - ACCOUNT_ID
+  - NETLIFY_LOCAL
+  - HEAD
+  - PULL_REQUEST
+  - LANG
+  - LANGUAGE
+  - LC_ALL
+  - GATSBY_TELEMETRY_DISABLED
+  - NEXT_TELEMETRY_DISABLED
+​
+❯ Resolved config
+build:
+  publish: C:\Driving School Website
+  publishOrigin: config
+functions:
+  "*":
+    node_bundler: esbuild
+functionsDirectory: C:\Driving School Website\netlify\functions
+redirects:
+  - from: /api/bookings
+    status: 200
+    to: /.netlify/functions/create-booking
+  - from: /api/receipt
+    status: 200
+    to: /.netlify/functions/get-receipt
+  - from: /api/admin/login
+    status: 200
+    to: /.netlify/functions/admin-login
+  - from: /api/admin/logout
+    status: 200
+    to: /.netlify/functions/admin-logout
+  - from: /api/admin/bookings
+    status: 200
+    to: /.netlify/functions/admin-bookings
+  - from: /api/admin/status
+    status: 200
+    to: /.netlify/functions/admin-update-status
+  - from: /api/testimonials
+    status: 200
+    to: /.netlify/functions/testimonials
+redirectsOrigin: config
+[project.ts]: getBuildSettings
+[project.ts]: detectFrameworks
+[get-build-settings.ts] getBuildSettings for baseDirectory: 
+[96m[1m​[22m[39m
+[96m[1mNetlify Build                                                 [22m[39m
+[96m[1m────────────────────────────────────────────────────────────────[22m[39m
+[36m[1m​[22m[39m
+[36m[1m❯ Version[22m[39m
+  @netlify/build 35.5.2
+[36m[1m​[22m[39m
+[36m[1m❯ Flags[22m[39m
+  accountId: 67bdeb84702602c0780027e6
+  context: production
+  debug: true
+  dry: false
+  edgeFunctionsBootstrapURL: https://v2-17-1--edge.netlify.com/bootstrap/index-combined.ts
+  mode: cli
+  siteId: a20ca26f-45ee-43ee-b0c8-e665b7ac2e8b
+[36m[1m​[22m[39m
+[36m[1m❯ Current directory[22m[39m
+  C:\Driving School Website
+[36m[1m​[22m[39m
+[36m[1m❯ Config file[22m[39m
+  C:\Driving School Website\netlify.toml
+[36m[1m​[22m[39m
+[36m[1m❯ Resolved config[22m[39m
+  build:
+    publish: C:\Driving School Website
+    publishOrigin: config
+  functions:
+    "*":
+      node_bundler: esbuild
+  functionsDirectory: C:\Driving School Website\netlify\functions
+  redirects:
+    - from: /api/bookings
+      status: 200
+      to: /.netlify/functions/create-booking
+    - from: /api/receipt
+      status: 200
+      to: /.netlify/functions/get-receipt
+    - from: /api/admin/login
+      status: 200
+      to: /.netlify/functions/admin-login
+    - from: /api/admin/logout
+      status: 200
+      to: /.netlify/functions/admin-logout
+    - from: /api/admin/bookings
+      status: 200
+      to: /.netlify/functions/admin-bookings
+    - from: /api/admin/status
+      status: 200
+      to: /.netlify/functions/admin-update-status
+    - from: /api/testimonials
+      status: 200
+      to: /.netlify/functions/testimonials
+  redirectsOrigin: config
+[36m[1m​[22m[39m
+[36m[1m❯ Context[22m[39m
+  production
+[36m[1m​[22m[39m
+[36m[1m❯ Installing extensions[22m[39m
+   - neon
+[36m[1m​[22m[39m
+[36m[1m❯ Loading extensions[22m[39m
+   - neon
+Build step duration: neon-buildhooks onPreBuild completed in 25ms
+[96m[1m​[22m[39m
+[96m[1mFunctions bundling                                            [22m[39m
+[96m[1m────────────────────────────────────────────────────────────────[22m[39m
+​
+Packaging Functions from [36mnetlify\functions[39m directory:
+ - admin-bookings.js
+ - admin-login.js
+ - admin-logout.js
+ - admin-update-status.js
+ - create-booking.js
+ - get-receipt.js
+ - testimonials.js
+​
+​
+[90m(Functions bundling completed in 2.1s)[39m
+Build step duration: Functions bundling completed in 2109ms
+Build step duration: options.onEnd completed in 6ms
+[96m[1m​[22m[39m
+[96m[1mNetlify Build Complete                                        [22m[39m
+[96m[1m────────────────────────────────────────────────────────────────[22m[39m
+​
+[90m(Netlify Build completed in 10.4s)[39m
+Build step duration: Netlify Build completed in 10489ms
