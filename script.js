@@ -214,6 +214,7 @@ if (testimonialForm) {
         }
 
         const payload = {
+            access_key: "8bb72781-4d32-4a8b-a791-27ea5cdd295d",
             subject: `New Student Testimonial - ${name}`,
             from_name: "Sai Manju Driving School Bot",
             name,
@@ -223,7 +224,7 @@ if (testimonialForm) {
         };
 
         try {
-            const res = await fetch('/api/submit-form', {
+            const res = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -281,6 +282,7 @@ if (form) {
         }
 
         const payload = {
+            access_key: "8bb72781-4d32-4a8b-a791-27ea5cdd295d",
             subject: `New Demo Booking - ${name}`,
             from_name: "Sai Manju Driving School Bot",
             name,
@@ -291,7 +293,7 @@ if (form) {
         };
 
         try {
-            const res = await fetch('/api/submit-form', {
+            const res = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)

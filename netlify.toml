@@ -1,12 +1,2 @@
 [build]
-  command = "npm install"
   publish = "."
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
-
-[[redirects]]
-  from = "/api/submit-form"
-  to = "/.netlify/functions/submit-form"
-  status = 200
