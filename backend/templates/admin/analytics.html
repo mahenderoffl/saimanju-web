@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+{% block title %}Call Analytics{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+    .analytics-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .analytics-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .analytics-header h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .date-filter {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .date-filter input {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .date-filter button {
+        background: #0ea5e9;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .date-filter button:hover {
+        background: #0284c7;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+    }
+
+    .stat-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #0ea5e9;
+    }
+
+    .stat-card.calls .stat-value { color: #10b981; }
+    .stat-card.whatsapp .stat-value { color: #25d366; }
+    .stat-card.combined .stat-value { color: #f59e0b; }
+
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .chart-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .chart-card h2 {
+        margin: 0 0 20px 0;
+        font-size: 18px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    table thead {
+        background: #f9fafb;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    table td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+    }
+
+    .error {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #0ea5e9;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .toggle-link {
+        color: #0ea5e9;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 12px;
+    }
+
+    .toggle-link:hover {
+        color: #0284c7;
+    }
+
+    .chart-toggle {
+        margin-bottom: 15px;
+    }
+
+    .chart-toggle button {
+        background: #f3f4f6;
+        border: 1px solid #d1d5db;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-right: 5px;
+    }
+
+    .chart-toggle button.active {
+        background: #0ea5e9;
+        color: white;
+        border-color: #0ea5e9;
+    }
+
+    #dailyChart, #sourceChart {
+        width: 100%;
+        height: 300px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<main class="analytics-wrap">
+    <a href="{{ url_for('admin.dashboard') }}" class="back-link">← Back to Bookings</a>
+    
+    <div class="analytics-header">
+        <h1>📊 Call Analytics</h1>
+        <div class="date-filter">
+            <input type="date" id="dateFrom" placeholder="From">
+            <input type="date" id="dateTo" placeholder="To">
+            <button onclick="applyDateFilter()">Apply Filter</button>
+            <button onclick="resetChart()">Reset</button>
+        </div>
+    </div>
+
+    <div id="error" class="error" style="display: none;"></div>
+
+    <div class="stats-grid" id="statsGrid">
+        <div class="stat-card total">
+            <div class="stat-label">Total Interactions</div>
+            <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card calls">
+            <div class="stat-label">Calls</div>
+            <div class="stat-value" id="statCalls">0</div>
+        </div>
+        <div class="stat-card whatsapp">
+            <div class="stat-label">WhatsApp</div>
+            <div class="stat-value" id="statWhatsapp">0</div>
+        </div>
+        <div class="stat-card combined">
+            <div class="stat-label">Combined (Both)</div>
+            <div class="stat-value" id="statCombined">0</div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h2>Daily Activity</h2>
+            <div class="chart-toggle">
+                <button class="active" onclick="toggleChart('table')">Table</button>
+                <button onclick="toggleChart('chart')">Chart</button>
+            </div>
+            <div id="dailyTableView">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Calls</th>
+                            <th>WhatsApp</th>
+                            <th>Combined</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailyTable">
+                        <tr>
+                            <td colspan="5" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <canvas id="dailyChart" style="display: none;"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Top Pages</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Page URL</th>
+                        <th>Total</th>
+                        <th>Calls</th>
+                        <th>WhatsApp</th>
+                        <th>Combined</th>
+                    </tr>
+                </thead>
+                <tbody id="pagesTable">
+                    <tr>
+                        <td colspan="5" class="loading">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    let currentChart = null;
+    let chartMode = 'table';
+
+    async function loadAnalytics() {
+        const dateFrom = document.getElementById('dateFrom').value;
+        const dateTo = document.getElementById('dateTo').value;
+        const errorEl = document.getElementById('error');
+
+        try {
+            errorEl.style.display = 'none';
+            const params = new URLSearchParams();
+            if (dateFrom) params.append('date_from', dateFrom);
+            if (dateTo) params.append('date_to', dateTo);
+
+            const response = await fetch(`{{ url_for('admin.api_analytics_summary') }}?${params}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (!response.ok) throw new Error('Failed to load analytics');
+            
+            const data = await response.json();
+            updateStats(data.summary);
+            updateDailyTable(data.daily);
+            updatePagesTable(data.pages);
+            renderChart(data.daily);
+
+        } catch (error) {
+            errorEl.textContent = 'Error loading analytics: ' + error.message;
+            errorEl.style.display = 'block';
+        }
+    }
+
+    function updateStats(summary) {
+        document.getElementById('statTotal').textContent = summary.total_interactions.toLocaleString();
+        document.getElementById('statCalls').textContent = summary.total_calls.toLocaleString();
+        document.getElementById('statWhatsapp').textContent = summary.total_whatsapp.toLocaleString();
+        document.getElementById('statCombined').textContent = summary.total_combined.toLocaleString();
+    }
+
+    function updateDailyTable(daily) {
+        const tbody = document.getElementById('dailyTable');
+        if (!daily || daily.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No data available</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = daily.map(row => `
+            <tr>
+                <td>${new Date(row.date).toLocaleDateString()}</td>
+                <td><strong>${row.total}</strong></td>
+                <td>${row.calls || 0}</td>
+                <td>${row.whatsapp || 0}</td>
+                <td>${row.both || 0}</td>
+            </tr>
+        `).join('');
+    }
+
+    function updatePagesTable(pages) {
+        const tbody = document.getElementById('pagesTable');
+        if (!pages || pages.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No data available</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = pages.map(row => `
+            <tr>
+                <td style="word-break: break-all; font-size: 12px;">${row.page_url || '/'}</td>
+                <td><strong>${row.total}</strong></td>
+                <td>${row.calls || 0}</td>
+                <td>${row.whatsapp || 0}</td>
+                <td>${row.both || 0}</td>
+            </tr>
+        `).join('');
+    }
+
+    function renderChart(daily) {
+        if (!daily || daily.length === 0) return;
+
+        const dates = daily.map(d => new Date(d.date).toLocaleDateString('en-IN')).reverse();
+        const calls = daily.map(d => d.calls || 0).reverse();
+        const whatsapp = daily.map(d => d.whatsapp || 0).reverse();
+        const combined = daily.map(d => d.both || 0).reverse();
+
+        const ctx = document.getElementById('dailyChart').getContext('2d');
+        if (currentChart) currentChart.destroy();
+
+        currentChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: 'Calls',
+                        data: calls,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.3,
+                        fill: false
+                    },
+                    {
+                        label: 'WhatsApp',
+                        data: whatsapp,
+                        borderColor: '#25d366',
+                        backgroundColor: 'rgba(37, 211, 102, 0.1)',
+                        tension: 0.3,
+                        fill: false
+                    },
+                    {
+                        label: 'Combined (Both)',
+                        data: combined,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        tension: 0.3,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function toggleChart(mode) {
+        chartMode = mode;
+        const tableView = document.getElementById('dailyTableView');
+        const chartView = document.getElementById('dailyChart');
+        const buttons = document.querySelectorAll('.chart-toggle button');
+
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if (mode === 'table') {
+            tableView.style.display = 'block';
+            chartView.style.display = 'none';
+        } else {
+            tableView.style.display = 'none';
+            chartView.style.display = 'block';
+        }
+    }
+
+    function applyDateFilter() {
+        loadAnalytics();
+    }
+
+    function resetChart() {
+        document.getElementById('dateFrom').value = '';
+        document.getElementById('dateTo').value = '';
+        loadAnalytics();
+    }
+
+    // Load analytics on page load
+    document.addEventListener('DOMContentLoaded', loadAnalytics);
+
+    // Refresh analytics every 30 seconds
+    setInterval(loadAnalytics, 30000);
+</script>
+{% endblock %}

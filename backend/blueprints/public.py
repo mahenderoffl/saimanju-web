@@ -145,3 +145,102 @@ def receipt(booking_id):
 @public_bp.get("/health")
 def health():
     return jsonify({"ok": True})
+
+
+@public_bp.post("/api/track-call")
+def track_call():
+    """Track call button clicks"""
+    try:
+        data = request.get_json(silent=True) or {}
+        interaction_type = data.get("type", "call")  # "call", "whatsapp", or "both"
+        page_url = data.get("page_url", "")
+        source = data.get("source", "")
+        
+        if interaction_type not in ("call", "whatsapp", "both"):
+            interaction_type = "call"
+        
+        ip_address = request.headers.get("X-Forwarded-For", request.remote_addr)
+        user_agent = request.headers.get("User-Agent", "")[:500]
+        
+        with get_db_conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO call_analytics (interaction_type, page_url, source, ip_address, user_agent)
+                    VALUES (%s, %s, %s, %s, %s)
+                    """,
+                    (interaction_type, page_url[:500], source[:100], ip_address[:45], user_agent)
+                )
+        
+        return jsonify({"success": True}), 201
+    except Exception as e:
+        current_app.logger.error(f"Error tracking call: {e}")
+        return jsonify({"error": "Tracking failed"}), 500
+
+
+@public_bp.get("/api/call-stats")
+def get_call_stats():
+    """Get call statistics (public API)"""
+    try:
+        from datetime import datetime as dt, timedelta
+        
+        # Get current month and last month dates
+        today = dt.now()
+        current_month_start = today.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        last_month_end = current_month_start - timedelta(days=1)
+        last_month_start = last_month_end.replace(day=1)
+        
+        with get_db_conn() as conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                # Current month stats
+                cur.execute(
+                    """
+                    SELECT 
+                        COUNT(*) as total,
+                        SUM(CASE WHEN interaction_type = 'call' THEN 1 ELSE 0 END) as calls,
+                        SUM(CASE WHEN interaction_type = 'whatsapp' THEN 1 ELSE 0 END) as whatsapp,
+                        SUM(CASE WHEN interaction_type = 'both' THEN 1 ELSE 0 END) as both
+                    FROM call_analytics
+                    WHERE created_at >= %s
+                    """,
+                    (current_month_start,)
+                )
+                current_month = cur.fetchone()
+                
+                # Last month stats
+                cur.execute(
+                    """
+                    SELECT 
+                        COUNT(*) as total,
+                        SUM(CASE WHEN interaction_type = 'call' THEN 1 ELSE 0 END) as calls,
+                        SUM(CASE WHEN interaction_type = 'whatsapp' THEN 1 ELSE 0 END) as whatsapp,
+                        SUM(CASE WHEN interaction_type = 'both' THEN 1 ELSE 0 END) as both
+                    FROM call_analytics
+                    WHERE created_at >= %s AND created_at < %s
+                    """,
+                    (last_month_start, current_month_start)
+                )
+                last_month = cur.fetchone()
+        
+        # Calculate totals
+        current_total = (current_month.get('calls') or 0) + (current_month.get('whatsapp') or 0) + (current_month.get('both') or 0)
+        last_total = (last_month.get('calls') or 0) + (last_month.get('whatsapp') or 0) + (last_month.get('both') or 0)
+        
+        return jsonify({
+            "this_month": current_total,
+            "last_month": last_total,
+            "calls_this_month": (current_month.get('calls') or 0) + (current_month.get('both') or 0),
+            "whatsapp_this_month": (current_month.get('whatsapp') or 0) + (current_month.get('both') or 0),
+            "calls_last_month": (last_month.get('calls') or 0) + (last_month.get('both') or 0),
+            "whatsapp_last_month": (last_month.get('whatsapp') or 0) + (last_month.get('both') or 0),
+        })
+    except Exception as e:
+        current_app.logger.error(f"Error getting call stats: {e}")
+        return jsonify({
+            "this_month": 0,
+            "last_month": 0,
+            "calls_this_month": 0,
+            "whatsapp_this_month": 0,
+            "calls_last_month": 0,
+            "whatsapp_last_month": 0,
+        })

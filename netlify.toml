@@ -55,3 +55,4 @@
   from = "/api/admin/verify"
   to = "/.netlify/functions/admin-verify"
   status = 200
+

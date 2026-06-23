@@ -3774,3 +3774,33 @@ footer::before {
     background: linear-gradient(90deg, var(--purple), var(--cyan), var(--gold-bright), var(--amber)) !important;
     box-shadow: 0 0 12px rgba(56,189,248,0.4) !important;
 }
+
+/* Stats Section Styling */
+.stats-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+    .stats-section {
+        margin: 40px auto;
+        padding: 0 16px;
+    }
+}
+
+ 
+ / *   S t a t s   S e c t i o n   S t y l i n g   * / 
+ . s t a t s - s e c t i o n   { 
+         m a x - w i d t h :   1 2 0 0 p x ; 
+         m a r g i n :   6 0 p x   a u t o ; 
+         p a d d i n g :   0   2 0 p x ; 
+ } 
+ 
+ @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   { 
+         . s t a t s - s e c t i o n   { 
+                 m a r g i n :   4 0 p x   a u t o ; 
+                 p a d d i n g :   0   1 6 p x ; 
+         } 
+ }  
+ 

@@ -37,6 +37,7 @@ a { color: var(--accent); }
 .dash-wrap { max-width: 1200px; margin: 18px auto 28px; padding: 0 16px; }
 .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .dash-meta { display: flex; gap: 16px; align-items: center; }
+.analytics-link { background: #10b981; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 600; }
 .filters { display: grid; grid-template-columns: 1fr 180px 150px 150px 100px; gap: 8px; margin: 14px 0; }
 .filters input, .filters select, .filters button {
     padding: 10px;
