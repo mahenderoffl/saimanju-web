@@ -3,10 +3,10 @@
     --panel: #101a2d;
     --text: #e6edf7;
     --muted: #8aa0bb;
-    --accent: #38bdf8;
+    --accent: #fbbf24;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: #08101d; color: var(--text); font-family: Arial, sans-serif; }
+body { margin: 0; background: #050608; color: var(--text); font-family: Arial, sans-serif; }
 a { color: var(--accent); }
 .flash-wrap { max-width: 1200px; margin: 12px auto; padding: 0 16px; }
 .flash { padding: 10px; border-radius: 8px; margin-bottom: 8px; }

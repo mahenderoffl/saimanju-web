@@ -180,21 +180,13 @@ function showSpotlight() {
     spotIdx = (spotIdx + 1) % reviews.length;
 }
 
-async function loadLiveTestimonials() {
+function loadLiveTestimonials() {
     try {
-        const res = await fetch('/api/testimonials');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data.items || !data.items.length) return;
-        const mapped = data.items.map((t) => ({
-            name: t.name,
-            initials: (t.name || 'SM').split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase(),
-            text: t.text,
-            rating: Number(t.rating) || 5,
-            context: 'Recent Student'
-        }));
-        reviews = [...mapped, ...reviews].slice(0, 20);
-        renderReviews();
+        const localTestimonials = JSON.parse(localStorage.getItem('sai_manju_local_testimonials') || '[]');
+        if (localTestimonials.length) {
+            reviews = [...localTestimonials, ...reviews].slice(0, 20);
+            renderReviews();
+        }
     } catch (_) { }
 }
 
@@ -208,14 +200,12 @@ if (testimonialForm) {
     testimonialForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fd = new FormData(testimonialForm);
-        const payload = {
-            name: (fd.get('name') || '').trim(),
-            phone: (fd.get('phone') || '').trim(),
-            rating: Number(fd.get('rating') || 0),
-            text: (fd.get('text') || '').trim()
-        };
+        const name = (fd.get('name') || '').trim();
+        const phone = (fd.get('phone') || '').trim();
+        const rating = Number(fd.get('rating') || 0);
+        const text = (fd.get('text') || '').trim();
 
-        if (!payload.name || !payload.rating || payload.text.length < 10) {
+        if (!name || !rating || text.length < 10) {
             if (testimonialMsg) {
                 testimonialMsg.textContent = 'Please fill all required testimonial details.';
                 testimonialMsg.className = 'testi-msg err';
@@ -223,23 +213,43 @@ if (testimonialForm) {
             return;
         }
 
+        const payload = {
+            subject: `New Student Testimonial - ${name}`,
+            from_name: "Sai Manju Driving School Bot",
+            name,
+            phone: phone || 'Not Provided',
+            rating: `${rating} Stars`,
+            text
+        };
+
         try {
-            const res = await fetch('/api/testimonials', {
+            const res = await fetch('/api/submit-form', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
             const data = await res.json();
             if (!res.ok) {
-                const firstError = data?.errors ? Object.values(data.errors)[0] : data?.error;
-                throw new Error(firstError || 'Unable to submit testimonial.');
+                throw new Error(data.message || 'Unable to submit testimonial.');
             }
+            
+            // Save locally so it renders immediately
+            const localTestimonials = JSON.parse(localStorage.getItem('sai_manju_local_testimonials') || '[]');
+            localTestimonials.unshift({
+                name,
+                initials: (name || 'SM').split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase(),
+                text,
+                rating,
+                context: 'Recent Student'
+            });
+            localStorage.setItem('sai_manju_local_testimonials', JSON.stringify(localTestimonials));
+
             testimonialForm.reset();
             if (testimonialMsg) {
-                testimonialMsg.textContent = data.message || 'Thank you for your testimonial.';
+                testimonialMsg.textContent = 'Thank you! Your testimonial has been submitted successfully.';
                 testimonialMsg.className = 'testi-msg ok';
             }
-            await loadLiveTestimonials();
+            loadLiveTestimonials();
         } catch (err) {
             if (testimonialMsg) {
                 testimonialMsg.textContent = err.message || 'Unable to submit testimonial.';
@@ -258,6 +268,8 @@ if (form) {
         const phone = (fd.get('phone') || '').trim();
         const course = (fd.get('course') || '').trim();
         const timing = (fd.get('timing') || '').trim();
+        const area = (fd.get('area') || '').trim();
+
         // Validate phone
         if (!/^[6-9]\d{9}$/.test(phone)) {
             alert('Please enter a valid 10-digit Indian mobile number');
@@ -268,32 +280,30 @@ if (form) {
             return;
         }
 
-        const endpoint = '/api/bookings';
+        const payload = {
+            subject: `New Demo Booking - ${name}`,
+            from_name: "Sai Manju Driving School Bot",
+            name,
+            phone,
+            course_type: course,
+            preferred_time: timing,
+            area: area || 'Not Specified'
+        };
 
         try {
-            const res = await fetch(endpoint, {
+            const res = await fetch('/api/submit-form', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name,
-                    phone,
-                    course_type: course,
-                    preferred_time: timing
-                })
+                body: JSON.stringify(payload)
             });
 
             const data = await res.json();
             if (!res.ok) {
-                const firstError = data?.errors ? Object.values(data.errors)[0] : data?.error;
-                throw new Error(firstError || 'Booking failed. Please try again.');
+                throw new Error(data.message || 'Booking failed. Please try again.');
             }
 
-            if (data.receipt_url) {
-                window.location.href = data.receipt_url;
-                return;
-            }
-
-            throw new Error('Booking succeeded, but receipt link is missing.');
+            const bookingId = `SMDS-${Math.floor(100000 + Math.random() * 900000)}`;
+            window.location.href = `receipt.html?booking_id=${bookingId}&name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&course=${encodeURIComponent(course)}&timing=${encodeURIComponent(timing)}`;
         } catch (err) {
             alert(err.message || 'Unable to submit booking right now.');
         }
@@ -351,7 +361,7 @@ if (cityLights && window.innerWidth > 768) {
     for (let i = 0; i < 30; i++) {
         const light = document.createElement('div');
         const size = 3 + Math.random() * 12;
-        const colors = ['rgba(56,189,248,0.12)', 'rgba(168,216,234,0.08)', 'rgba(14,165,233,0.07)', 'rgba(56,189,248,0.1)'];
+        const colors = ['rgba(251,191,36,0.12)', 'rgba(254,240,138,0.08)', 'rgba(245,158,11,0.07)', 'rgba(251,191,36,0.1)'];
         light.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:50%;background:${colors[i % 4]};left:${Math.random() * 100}%;top:${10 + Math.random() * 60}%;filter:blur(${2 + Math.random() * 4}px);animation:starTwinkle ${3 + Math.random() * 4}s ease-in-out infinite alternate;animation-delay:${Math.random() * 3}s;`;
         cityLights.appendChild(light);
     }
