@@ -153,7 +153,6 @@
     <!-- HERO -->
     <section id="hero">
         <div class="hero-bg">
-            <img src="public/hero-night-drive.png" alt="" class="hero-bg-img">
             <div class="hero-overlay"></div>
             <div class="road">
                 <div class="road-lines"></div>
@@ -161,7 +160,7 @@
         </div>
         <div class="hero-hud">
             <div class="hud-tr">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#fbbf24">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#d97706">
                     <polygon
                         points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
@@ -186,7 +185,7 @@
             <div class="hero-ctas">
                 <a href="tel:+919000111570" class="cta cta-gold">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round">
+                         stroke-linecap="round">
                         <path
                             d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
                     </svg>
@@ -210,9 +209,88 @@
                 </a>
             </div>
         </div>
-        <div class="hero-car">
+        <div class="hero-car" data-tilt>
             <div class="car-glow"></div>
-            <img src="public/image copy 4.png" alt="Sai Manju Training Car" class="car-img">
+            <!-- Beautiful 3D Speedometer Dashboard SVG (Loads Instantly) -->
+            <svg viewBox="0 0 600 450" class="hero-dashboard-svg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fb8c00" />
+                        <stop offset="100%" stop-color="#d97706" />
+                    </linearGradient>
+                    <linearGradient id="slate-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1e293b" />
+                        <stop offset="100%" stop-color="#0f172a" />
+                    </linearGradient>
+                    <radialGradient id="glow-grad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="rgba(217, 119, 6, 0.25)" />
+                        <stop offset="100%" stop-color="rgba(217, 119, 6, 0)" />
+                    </radialGradient>
+                    <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="8" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                    <filter id="shadow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#0f172a" flood-opacity="0.12" />
+                    </filter>
+                </defs>
+                
+                <!-- Background Glow -->
+                <ellipse cx="300" cy="225" rx="260" ry="180" fill="url(#glow-grad)" />
+                
+                <!-- Dashboard Base in 3D Perspective -->
+                <path d="M 80 320 L 520 320 L 460 160 L 140 160 Z" fill="url(#slate-grad)" stroke="url(#gold-grad)" stroke-width="3" filter="url(#shadow-filter)" opacity="0.95" />
+                
+                <!-- Speedometer Dial (Left) -->
+                <circle cx="210" cy="220" r="50" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8" />
+                <path d="M 175 255 A 50 50 0 1 1 245 255" fill="none" stroke="url(#gold-grad)" stroke-width="8" stroke-linecap="round" filter="url(#glow-filter)" />
+                <text x="210" y="225" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">80</text>
+                <text x="210" y="240" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">km/h</text>
+                <!-- Needle -->
+                <line x1="210" y1="220" x2="235" y2="185" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+                <circle cx="210" cy="220" r="5" fill="#ef4444" />
+                
+                <!-- RPM Dial (Right) -->
+                <circle cx="390" cy="220" r="50" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8" />
+                <path d="M 355 255 A 50 50 0 1 1 425 255" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-width="8" stroke-linecap="round" />
+                <path d="M 355 255 A 50 50 0 0 1 390 170" fill="none" stroke="url(#gold-grad)" stroke-width="8" stroke-linecap="round" filter="url(#glow-filter)" />
+                <text x="390" y="225" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+                <text x="390" y="240" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">x1000rpm</text>
+                <!-- Needle -->
+                <line x1="390" y1="220" x2="390" y2="170" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+                <circle cx="390" cy="220" r="5" fill="#ef4444" />
+                
+                <!-- 3D Perspective Road on Central Display -->
+                <path d="M 285 240 L 315 240 L 330 280 L 270 280 Z" fill="#0b0f19" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                <path d="M 300 240 L 300 280" stroke="#fb8c00" stroke-width="2" stroke-dasharray="6,4" />
+                
+                <!-- Floating 3D Steering Wheel (Overlayed in center front) -->
+                <g transform="translate(300, 275) scale(0.9, 0.7)">
+                    <!-- Outer Ring (Double path for 3D tube feel) -->
+                    <ellipse cx="0" cy="0" rx="110" ry="110" fill="none" stroke="#090d16" stroke-width="20" filter="url(#shadow-filter)" />
+                    <ellipse cx="0" cy="0" rx="110" ry="110" fill="none" stroke="url(#gold-grad)" stroke-width="4" />
+                    <!-- Center Spokes -->
+                    <path d="M -100 0 L -25 0 Q -25 30 0 30 Q 25 30 25 0 L 100 0" fill="none" stroke="#101726" stroke-width="18" stroke-linecap="round" />
+                    <path d="M 0 30 L 0 95" stroke="#101726" stroke-width="20" stroke-linecap="round" />
+                    <!-- Center Logo Cap -->
+                    <circle cx="0" cy="2" r="30" fill="#090d16" stroke="url(#gold-grad)" stroke-width="2.5" />
+                    <!-- Emblem text -->
+                    <text x="0" y="7" font-family="sans-serif" font-size="12" font-weight="900" fill="url(#gold-grad)" text-anchor="middle">SM</text>
+                </g>
+                
+                <!-- Floating 3D Road Cones (Ambient driving details) -->
+                <g transform="translate(100, 280) scale(0.65) skewX(10)">
+                    <path d="M 20 60 L 50 10 L 80 60 Z" fill="#f97316" stroke="#ea580c" stroke-width="1.5" />
+                    <path d="M 30 43 L 70 43 L 75 52 L 25 52 Z" fill="#ffffff" />
+                    <ellipse cx="50" cy="62" rx="40" ry="8" fill="#e4e4e7" stroke="#ea580c" stroke-width="1.5" />
+                </g>
+                
+                <g transform="translate(480, 260) scale(0.6) skewX(-10)">
+                    <path d="M 20 60 L 50 10 L 80 60 Z" fill="#f97316" stroke="#ea580c" stroke-width="1.5" />
+                    <path d="M 30 43 L 70 43 L 75 52 L 25 52 Z" fill="#ffffff" />
+                    <ellipse cx="50" cy="62" rx="40" ry="8" fill="#e4e4e7" stroke="#ea580c" stroke-width="1.5" />
+                </g>
+            </svg>
         </div>
     </section>
 
@@ -328,7 +406,41 @@
                     </svg></div>
                 <h3>FOUR WHEELER TRAINING</h3>
                 <p class="svc-desc">The complete car driving experience</p>
-                <img src="public/four-wheeler-training.png" alt="Four Wheeler Training" class="svc-img">
+                <div class="svc-svg-wrap">
+                    <svg class="svc-svg-3d" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="body-grad-car" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fb8c00" />
+                                <stop offset="100%" stop-color="#d97706" />
+                            </linearGradient>
+                            <linearGradient id="road-grad-car" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e2e8f0" />
+                                <stop offset="100%" stop-color="#cbd5e1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- 3D Road Base -->
+                        <path d="M 20 110 L 180 110 L 150 70 L 50 70 Z" fill="url(#road-grad-car)" stroke="#cbd5e1" stroke-width="1" />
+                        <path d="M 100 70 L 100 110" stroke="#ffffff" stroke-width="2" stroke-dasharray="6,4" />
+                        
+                        <!-- Isometric 3D Car -->
+                        <g transform="translate(60, 45)">
+                            <!-- Shadow -->
+                            <ellipse cx="40" cy="45" rx="35" ry="8" fill="rgba(15, 23, 42, 0.08)" />
+                            <!-- Chassis Lower -->
+                            <path d="M 5 35 L 75 35 L 70 20 L 15 20 Z" fill="url(#body-grad-car)" />
+                            <!-- Cabin Upper -->
+                            <path d="M 22 20 L 60 20 L 52 5 L 28 5 Z" fill="#1e293b" stroke="url(#body-grad-car)" stroke-width="1" />
+                            <path d="M 30 7 L 50 7 L 54 19 L 26 19 Z" fill="#38bdf8" opacity="0.6" />
+                            <!-- Wheels -->
+                            <circle cx="22" cy="35" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="58" cy="35" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="22" cy="35" r="3" fill="#cbd5e1" />
+                            <circle cx="58" cy="35" r="3" fill="#cbd5e1" />
+                            <!-- Headlight -->
+                            <path d="M 72 26 L 76 28 L 74 33 L 70 31 Z" fill="#fef08a" />
+                        </g>
+                    </svg>
+                </div>
                 <ul>
                     <li>Manual &amp; Automatic transmission</li>
                     <li>RTO test preparation</li>
@@ -352,7 +464,35 @@
                 </div>
                 <h3>TWO WHEELER TRAINING</h3>
                 <p class="svc-desc">Bikes, scooters, and everything in between</p>
-                <img src="public/two-wheeler-training.png" alt="Two Wheeler Training" class="svc-img">
+                <div class="svc-svg-wrap">
+                    <svg class="svc-svg-3d" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="scooter-body-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fb8c00" />
+                                <stop offset="100%" stop-color="#d97706" />
+                            </linearGradient>
+                        </defs>
+                        <!-- 3D Platform -->
+                        <ellipse cx="100" cy="105" rx="70" ry="18" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+                        
+                        <g transform="translate(65, 30)">
+                            <!-- Shadow -->
+                            <ellipse cx="35" cy="72" rx="25" ry="6" fill="rgba(15, 23, 42, 0.08)" />
+                            <!-- Rear Wheel -->
+                            <circle cx="15" cy="62" r="11" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="15" cy="62" r="4" fill="#cbd5e1" />
+                            <!-- Front Wheel -->
+                            <circle cx="55" cy="62" r="11" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="55" cy="62" r="4" fill="#cbd5e1" />
+                            <!-- Frame & Seat -->
+                            <path d="M 12 62 L 30 35 L 48 35 L 55 62" stroke="url(#scooter-body-orange)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                            <path d="M 22 35 L 45 35" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none" />
+                            <!-- Handle & Front Fork -->
+                            <line x1="55" y1="62" x2="48" y2="15" stroke="#64748b" stroke-width="4" />
+                            <line x1="42" y1="15" x2="54" y2="15" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
                 <ul>
                     <li>Balance to traffic confidence</li>
                     <li>15–20 day program</li>
@@ -370,7 +510,35 @@
                     </svg></div>
                 <h3>REFRESHER COURSE</h3>
                 <p class="svc-desc">Sharpen your skills, rebuild your confidence</p>
-                <img src="public/image copy 5.png" alt="Refresher Course" class="svc-img">
+                <div class="svc-svg-wrap">
+                    <svg class="svc-svg-3d" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fffbeb" />
+                                <stop offset="100%" stop-color="#fef3c7" />
+                            </linearGradient>
+                            <linearGradient id="gold-border" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fb8c00" />
+                                <stop offset="100%" stop-color="#d97706" />
+                            </linearGradient>
+                        </defs>
+                        <!-- 3D Platform -->
+                        <ellipse cx="100" cy="105" rx="70" ry="18" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+                        
+                        <g transform="translate(65, 25)">
+                            <!-- Shield Background -->
+                            <path d="M 35 5 L 60 15 L 60 45 Q 60 70 35 80 Q 10 70 10 45 L 10 15 Z" fill="url(#shield-grad)" stroke="url(#gold-border)" stroke-width="2.5" />
+                            <!-- Steering Wheel Inside -->
+                            <g transform="translate(35, 42) scale(0.65)">
+                                <circle cx="0" cy="0" r="30" fill="none" stroke="#1e293b" stroke-width="7" />
+                                <circle cx="0" cy="0" r="30" fill="none" stroke="url(#gold-border)" stroke-width="2" />
+                                <line x1="-30" y1="0" x2="30" y2="0" stroke="#1e293b" stroke-width="6" />
+                                <line x1="0" y1="0" x2="0" y2="30" stroke="#1e293b" stroke-width="6" />
+                                <circle cx="0" cy="0" r="8" fill="url(#gold-border)" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
                 <ul>
                     <li>Personalized sessions</li>
                     <li>Anxiety-free approach</li>

@@ -2,7 +2,7 @@
 
 .about-hero {
     position: relative;
-    min-height: 70vh;
+    min-height: 50vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -18,14 +18,7 @@
     width: 100%;
     height: 100%;
     z-index: 1;
-}
-
-.ah-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-    filter: brightness(0.7) contrast(1.1);
+    background: radial-gradient(circle at 50% 30%, rgba(217, 119, 6, 0.04) 0%, #ffffff 80%);
 }
 
 .ah-overlay {
@@ -34,7 +27,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(5, 6, 8, 0.4) 0%, #050608 100%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, #ffffff 100%);
 }
 
 .ah-content {
@@ -49,21 +42,22 @@
     font-weight: 900;
     line-height: 1;
     margin-bottom: 24px;
-    background: linear-gradient(135deg, #fff 20%, var(--gold-bright) 70%);
+    background: linear-gradient(135deg, var(--text-main) 20%, var(--gold) 70%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .ah-sub {
     font-size: 1.1rem;
-    color: var(--muted);
+    color: var(--text-soft);
     line-height: 1.6;
 }
 
 /* Mission Section */
 .mission {
     padding: 80px 5%;
-    background: var(--bg);
+    background: var(--bg-section);
 }
 
 .mission-grid {
@@ -76,7 +70,7 @@
 }
 
 .mission-text p {
-    color: var(--muted);
+    color: var(--text-soft);
     font-size: 1.05rem;
     line-height: 1.7;
     margin-bottom: 20px;
@@ -87,7 +81,7 @@
     gap: 40px;
     margin-top: 40px;
     padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .ms-item {
@@ -100,7 +94,7 @@
     font-size: 2.5rem;
     font-weight: 900;
     font-family: 'JetBrains Mono', monospace;
-    color: var(--gold-bright);
+    color: var(--gold);
     line-height: 1;
 }
 
@@ -108,7 +102,7 @@
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--muted);
+    color: var(--text-muted);
 }
 
 .mission-cards {
@@ -118,17 +112,18 @@
 }
 
 .mc-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--bg-card);
+    border: 1px solid rgba(15, 23, 42, 0.07);
     padding: 30px;
     border-radius: 20px;
-    backdrop-filter: blur(12px);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mc-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--gold-bright);
+    box-shadow: 0 12px 30px rgba(217, 119, 6, 0.06);
 }
 
 .mc-card svg {
@@ -137,12 +132,12 @@
 
 .mc-card h4 {
     font-size: 1.2rem;
-    color: var(--white);
+    color: var(--text-main);
     margin-bottom: 10px;
 }
 
 .mc-card p {
-    color: var(--muted);
+    color: var(--text-soft);
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -170,18 +165,35 @@
     border-radius: 24px;
     overflow: hidden;
     height: 350px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    background: var(--bg-section);
 }
 
-.fg-item img {
+.fg-svg-wrap {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-section);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s ease;
+    padding-bottom: 80px; /* Offset for overlay text */
 }
 
-.fg-item:hover img {
-    transform: scale(1.05);
+.fg-svg-wrap svg {
+    width: 70%;
+    height: 70%;
+    max-height: 220px;
+    transition: transform 0.6s ease;
+}
+
+.fg-item:hover .fg-svg-wrap {
+    transform: scale(1.04);
+    background: #ffffff;
+}
+
+.fg-item:hover .fg-svg-wrap svg {
+    transform: translateY(-5px);
 }
 
 .fg-overlay {
@@ -190,19 +202,21 @@
     left: 0;
     width: 100%;
     padding: 40px 30px 30px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
+    border-top: 1px solid rgba(15, 23, 42, 0.03);
 }
 
 .fg-overlay h4 {
     font-size: 1.3rem;
-    color: var(--white);
+    color: var(--text-main);
     margin-bottom: 8px;
+    font-weight: 700;
 }
 
 .fg-overlay p {
     font-size: 0.9rem;
-    color: var(--muted);
+    color: var(--text-soft);
 }
 
 /* Responsive Updates */
@@ -213,7 +227,7 @@
     }
 
     .about-hero {
-        min-height: 60vh;
+        min-height: 40vh;
     }
 
     .mission-stats {

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 
 <head>
@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     body {
-      background: #050608;
-      color: #f8fafc;
+      background: #ffffff;
+      color: #0f172a;
       font-family: 'Inter', sans-serif;
       display: flex;
       flex-direction: column;
@@ -33,17 +33,17 @@
     }
 
     .receipt-card {
-      background: #090b0e;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04);
     }
 
     .receipt-header {
-      background: linear-gradient(135deg, rgba(201, 149, 26, 0.15), rgba(10, 10, 18, 0));
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.05), rgba(255, 255, 255, 0));
       padding: 40px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -57,19 +57,19 @@
 
     .brand-logo {
       width: 80px;
-      filter: drop-shadow(0 0 10px rgba(201, 149, 26, 0.3));
+      filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.15));
     }
 
     .brand-name {
       font-size: 1.5rem;
       font-weight: 800;
-      color: #fff;
+      color: #0f172a;
       margin: 0;
       letter-spacing: -0.5px;
     }
 
     .brand-address {
-      color: #94a3b8;
+      color: #475569;
       font-size: 0.9rem;
       line-height: 1.5;
       margin: 0;
@@ -83,14 +83,14 @@
     .receipt-title {
       font-size: 2rem;
       font-weight: 900;
-      color: #fbbf24;
+      color: #d97706;
       margin: 0 0 8px 0;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
     .receipt-date {
-      color: #94a3b8;
+      color: #64748b;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.9rem;
       margin: 0;
@@ -106,7 +106,7 @@
     }
 
     #receipt-status {
-      color: #94a3b8;
+      color: #475569;
       font-size: 1.1rem;
       margin-top: 16px;
     }
@@ -139,15 +139,15 @@
     }
 
     .grid-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.06);
       border-radius: 12px;
       padding: 16px 20px;
     }
 
     .grid-item strong {
       display: block;
-      color: #94a3b8;
+      color: #64748b;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -157,7 +157,7 @@
 
     .grid-item span {
       display: block;
-      color: #f8fafc;
+      color: #0f172a;
       font-size: 1.1rem;
       font-weight: 500;
       word-break: break-word;
@@ -169,12 +169,12 @@
 
     .mono-text {
       font-family: 'JetBrains Mono', monospace;
-      color: #fbbf24 !important;
+      color: #d97706 !important;
     }
 
     .call-to-action-box {
-      background: rgba(251, 191, 36, 0.05);
-      border: 1px solid rgba(251, 191, 36, 0.2);
+      background: rgba(217, 119, 6, 0.04);
+      border: 1px solid rgba(217, 119, 6, 0.15);
       border-radius: 12px;
       padding: 24px;
       text-align: center;
@@ -182,13 +182,13 @@
     }
 
     .call-to-action-box h3 {
-      color: #fbbf24;
+      color: #d97706;
       margin: 0 0 12px 0;
       font-size: 1.2rem;
     }
 
     .call-to-action-box p {
-      color: #cbd5e1;
+      color: #475569;
       margin: 0 0 20px 0;
       line-height: 1.6;
     }
@@ -196,7 +196,7 @@
     .phone-number {
       font-size: 1.4rem;
       font-weight: 800;
-      color: #fff;
+      color: #0f172a;
       letter-spacing: 1px;
       font-family: 'JetBrains Mono', monospace;
     }
@@ -222,25 +222,25 @@
     }
 
     .btn-call {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.05);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.1);
     }
 
     .btn-call:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.1);
       transform: translateY(-2px);
     }
 
     .btn-wa {
       background: #25D366;
-      color: #000;
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
     }
 
     .btn-wa:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
     }
 
     .receipt-footer {
@@ -248,7 +248,7 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     .disclaimer {
@@ -282,25 +282,25 @@
     }
 
     .btn-print {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #000;
-      box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(217, 119, 6, 0.2);
     }
 
     .btn-print:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
     }
 
     .btn-home {
       background: transparent;
-      color: #94a3b8;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #475569;
+      border: 1px solid rgba(15, 23, 42, 0.1);
     }
 
     .btn-home:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
+      background: rgba(15, 23, 42, 0.05);
+      color: #0f172a;
     }
 
     @media (max-width: 600px) {

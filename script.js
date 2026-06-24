@@ -24,11 +24,14 @@ function escapeHtml(str) {
 }
 
 // ===== LOADER =====
-window.addEventListener('load', () => {
+document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
-        document.getElementById('loader').classList.add('done');
-        setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 900);
-    }, 2800);
+        const loader = document.getElementById('loader');
+        if (loader) {
+            loader.classList.add('done');
+            setTimeout(() => { loader.style.display = 'none'; }, 600);
+        }
+    }, 300);
 });
 
 // ===== SCROLL PROGRESS + FIXED SPEEDOMETER =====
@@ -481,5 +484,47 @@ if (vid && vidOverlay && vidPlayBtn) {
         });
     }
 }
+
+// ===== 3D CARD TILT EFFECT =====
+document.addEventListener('DOMContentLoaded', () => {
+    const tiltElements = document.querySelectorAll('[data-tilt]');
+    tiltElements.forEach(el => {
+        el.style.transformStyle = 'preserve-3d';
+        
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left; 
+            const y = e.clientY - rect.top;  
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            // Subtle 3D rotate angles
+            const rotateX = ((centerY - y) / centerY) * 8; 
+            const rotateY = ((x - centerX) / centerX) * 8;
+            
+            el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            el.style.transition = 'none';
+            
+            // Move ambient glow dynamically
+            const glow = el.querySelector('.car-glow, .vid-ambient');
+            if (glow) {
+                const glowX = (x / rect.width) * 100;
+                const glowY = (y / rect.height) * 100;
+                glow.style.background = `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(217, 119, 6, 0.15) 0%, transparent 60%)`;
+            }
+        });
+        
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            el.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+            
+            const glow = el.querySelector('.car-glow, .vid-ambient');
+            if (glow) {
+                glow.style.background = '';
+            }
+        });
+    });
+});
 
 
