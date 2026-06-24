@@ -2136,17 +2136,30 @@ body::after {
 .map-wrap {
     max-width: 900px;
     margin: 0 auto 32px;
-    border-radius: 20px;
+    border-radius: 24px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    height: 350px
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    height: 400px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.04);
+    transition: all 0.4s ease;
+}
+
+.map-wrap:hover {
+    box-shadow: 0 24px 60px rgba(217, 119, 6, 0.06);
+    transform: translateY(-2px);
+    border-color: rgba(217, 119, 6, 0.2);
 }
 
 .map-wrap iframe {
     width: 100%;
     height: 100%;
     border: none;
-    filter: invert(90%) hue-rotate(180deg)
+    filter: grayscale(10%) contrast(100%);
+    transition: filter 0.4s ease;
+}
+
+.map-wrap:hover iframe {
+    filter: none;
 }
 
 .loc-gallery {
@@ -2778,12 +2791,6 @@ footer {
     }
 
     /* Services */
-    .svc-grid {
-        grid-template-columns: 1fr;
-        max-width: 100%;
-        gap: 16px
-    }
-
     #services {
         padding: 60px 16px
     }
@@ -3674,11 +3681,7 @@ header, footer, #header, #mobile-nav { overflow-x: hidden; }
     border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
     border-radius: 0 0 24px 24px !important;
 }
-.map-wrap {
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    box-shadow: 0 16px 48px rgba(15, 23, 42, 0.03), 0 0 40px rgba(217, 119, 6, 0.02) !important;
-    border-radius: 24px !important;
-}
+/* Map wrap override removed (integrated in base styles) */
 .loc-gallery img {
     border-radius: 18px !important;
     border: 1px solid rgba(15, 23, 42, 0.08) !important;
@@ -3812,6 +3815,11 @@ footer::before {
     .stats-section {
         margin: 40px auto;
         padding: 0 16px;
+    }
+    .svc-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 100%;
+        gap: 16px;
     }
 }
 
