@@ -17,7 +17,7 @@
                 "postalCode": "500048",
                 "addressCountry": "IN"
             },
-            "telephone": "+91-9000111570",
+            "telephone": ["+91-9000111570", "+91-9000111291"],
             "url": "https://saimanjudrivingschool.in"
         }
         </script>
@@ -70,14 +70,24 @@
             <a href="index.html#testimonials">Reviews</a>
             <a href="index.html#booking">Book Demo</a>
         </nav>
-        <a href="tel:+919000111570" class="h-phone">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path
-                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-            </svg>
-            +91 90001 11570
-        </a>
+        <div class="h-phones">
+            <a href="tel:+919000111570" class="h-phone">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path
+                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                +91 90001 11570
+            </a>
+            <a href="tel:+919000111291" class="h-phone">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path
+                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                +91 90001 11291
+            </a>
+        </div>
         <button class="h-menu" aria-label="Menu"
             onclick="document.getElementById('mobile-nav').classList.toggle('open')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -92,7 +102,8 @@
         <a href="index.html" onclick="this.parentElement.classList.remove('open')">Home</a>
         <a href="index.html#services" onclick="this.parentElement.classList.remove('open')">Services</a>
         <a href="index.html#booking" onclick="this.parentElement.classList.remove('open')">Book Demo</a>
-        <a href="tel:+919000111570" class="mn-call">CALL NOW</a>
+        <a href="tel:+919000111570" class="mn-call">CALL: +91 90001 11570</a>
+        <a href="tel:+919000111291" class="mn-call">CALL: +91 90001 11291</a>
         <a href="https://wa.me/919000111570" class="mn-wa" target="_blank">WHATSAPP</a>
     </div>
 
@@ -242,9 +253,10 @@
                         are today.</p>
                 </div>
             </div>
-            <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
                 <a href="index.html#booking" class="cta cta-gold">BOOK FREE DEMO</a>
-                <a href="tel:+919000111570" class="cta cta-outline">CALL NOW</a>
+                <a href="tel:+919000111570" class="cta cta-outline">CALL +91 90001 11570</a>
+                <a href="tel:+919000111291" class="cta cta-outline">CALL +91 90001 11291</a>
             </div>
         </div>
     </section>
@@ -259,9 +271,12 @@
                         <polygon
                             points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                     </svg> 4.6 · 201 Reviews</div>
-                <div class="ft-ctas">
-                    <a href="tel:+919000111570" class="cta cta-gold cta-sm">Call</a>
-                    <a href="https://wa.me/919000111570" class="cta cta-outline cta-sm" target="_blank">WhatsApp</a>
+                <div class="ft-ctas" style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; gap: 8px;">
+                        <a href="tel:+919000111570" class="cta cta-gold cta-sm" style="flex: 1; justify-content: center;">Call 1</a>
+                        <a href="tel:+919000111291" class="cta cta-gold cta-sm" style="flex: 1; justify-content: center;">Call 2</a>
+                    </div>
+                    <a href="https://wa.me/919000111570" class="cta cta-outline cta-sm" target="_blank" style="justify-content: center;">WhatsApp</a>
                 </div>
             </div>
             <div class="ft-col">
@@ -270,8 +285,10 @@
                     href="index.html#booking">Book Demo</a><a href="index.html#location">Location</a>
             </div>
             <div class="ft-col">
-                <h4>Contact</h4><a href="tel:+919000111570">+91 90001 11570</a><a
-                    href="mailto:saimanjumotordrivingschool.hyd@gmail.com">saimanjumotordrivingschool.hyd@gmail.com</a>
+                <h4>Contact</h4>
+                <a href="tel:+919000111570">+91 90001 11570</a>
+                <a href="tel:+919000111291">+91 90001 11291</a>
+                <a href="mailto:saimanjumotordrivingschool.hyd@gmail.com">saimanjumotordrivingschool.hyd@gmail.com</a>
                 <p>1-110, Ambience Fort Rd, Attapur</p>
                 <p>Nalanda Nagar, Upperpally</p>
                 <p>Open 7 Days · All Day</p>

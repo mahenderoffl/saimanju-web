@@ -462,6 +462,12 @@ body::after {
     width: 60%;
 }
 
+.h-phones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .h-phone {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
@@ -2662,8 +2668,9 @@ footer {
 
     /* Header */
     .h-nav,
-    .h-phone {
-        display: none
+    .h-phone,
+    .h-phones {
+        display: none !important
     }
 
     .h-menu {
@@ -3150,7 +3157,7 @@ header, footer, #header, #mobile-nav { overflow-x: hidden; }
 @media (max-width: 640px) {
     /* Header: hide desktop nav, show hamburger */
     .h-nav { display: none !important; }
-    .h-phone { display: none !important; }
+    .h-phone, .h-phones { display: none !important; }
     .h-menu { display: flex !important; align-items: center; justify-content: center; padding: 6px; }
     #header { padding: 0 16px; }
     .h-logo-text { font-size: 0.78rem; letter-spacing: 0.5px; gap: 4px; }
